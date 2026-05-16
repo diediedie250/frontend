@@ -1,0 +1,204 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=ZCOOL+XiaoWei&display=swap');
+
+:root {
+  --font-body: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-title: 'ZCOOL XiaoWei', 'STZhongsong', serif;
+
+  --edu-primary: #1f6feb;
+  --edu-primary-dark: #154fc7;
+  --edu-accent: #12b981;
+  --edu-warning: #f59e0b;
+
+  --text-main: #18222f;
+  --text-subtle: #4d5b6b;
+  --text-muted: #708198;
+
+  --surface-card: rgba(255, 255, 255, 0.92);
+  --surface-card-strong: #ffffff;
+  --surface-border: rgba(31, 111, 235, 0.12);
+
+  --shadow-soft: 0 12px 32px rgba(16, 24, 40, 0.08);
+  --shadow-hover: 0 16px 36px rgba(31, 111, 235, 0.16);
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.16), transparent 28%),
+    radial-gradient(circle at 88% 8%, rgba(16, 185, 129, 0.14), transparent 24%),
+    linear-gradient(180deg, #f2f7ff 0%, #f8fbff 48%, #f5faf7 100%);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+  animation: fade-up 360ms ease;
+}
+
+.page-title {
+  margin: 0 0 16px;
+  font-family: var(--font-title);
+  font-size: 25px;
+  line-height: 1.4;
+  letter-spacing: 0.4px;
+  color: #0f2f6d;
+  padding-top: 2px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.desc {
+  margin-top: 10px;
+  color: var(--text-subtle);
+  line-height: 1.65;
+}
+
+.ant-card {
+  border-radius: var(--radius-md) !important;
+  border: 1px solid rgba(15, 76, 129, 0.1) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.ant-card-hoverable:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.ant-table-wrapper .ant-table {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(31, 111, 235, 0.08);
+}
+
+.ant-table-thead > tr > th {
+  background: linear-gradient(90deg, rgba(224, 239, 255, 0.8), rgba(234, 245, 255, 0.95)) !important;
+  color: #18457e !important;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(31, 111, 235, 0.12) !important;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(31, 111, 235, 0.07) !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(236, 246, 255, 0.7) !important;
+}
+
+.ant-btn {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.ant-btn-primary {
+  background: linear-gradient(135deg, var(--edu-primary) 0%, #1877f2 52%, #0ea5e9 100%) !important;
+  border: none !important;
+  box-shadow: 0 8px 18px rgba(31, 111, 235, 0.28);
+}
+
+.ant-btn-primary:hover {
+  background: linear-gradient(135deg, var(--edu-primary-dark) 0%, #1668dc 60%, #0284c7 100%) !important;
+}
+
+.ant-input,
+.ant-input-password,
+.ant-select-selector,
+.ant-picker,
+.ant-input-number,
+.ant-cascader-picker,
+.ant-input-affix-wrapper {
+  border-radius: 10px !important;
+  border-color: rgba(31, 111, 235, 0.2) !important;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-select-focused .ant-select-selector,
+.ant-input-affix-wrapper-focused {
+  border-color: rgba(31, 111, 235, 0.45) !important;
+  box-shadow: 0 0 0 2px rgba(31, 111, 235, 0.14) !important;
+}
+
+.ant-tag {
+  border-radius: 999px;
+  padding-inline: 10px;
+  font-weight: 500;
+}
+
+.ant-statistic-title {
+  color: var(--text-muted) !important;
+}
+
+.ant-statistic-content {
+  color: #1f2f45 !important;
+}
+
+.fade-stagger > * {
+  animation: fade-up 360ms ease both;
+}
+
+.fade-stagger > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.fade-stagger > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.fade-stagger > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+}
